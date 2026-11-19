@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ProjectileResource" format=3 uid="uid://gu7uo636og5"]
+
+[ext_resource type="Script" uid="uid://o3eems7wkk3n" path="res://Resources/Projectiles/projectiles.gd" id="1_a2huk"]
+[ext_resource type="Texture2D" uid="uid://cfn2iyj47ntjq" path="res://Player/Sprites/laserRed01.png" id="1_t8hwe"]
+
+[resource]
+script = ExtResource("1_a2huk")
+projectile_sprite = ExtResource("1_t8hwe")
+projectile_speed = 250.0
+metadata/_custom_type_script = "uid://o3eems7wkk3n"

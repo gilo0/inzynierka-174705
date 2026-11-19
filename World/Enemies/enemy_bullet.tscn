@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://hivhmtljwoou"]
+
+[ext_resource type="Script" uid="uid://dx46irkggyton" path="res://World/Enemies/enemy_bullet.gd" id="1_4176g"]
+[ext_resource type="Texture2D" uid="uid://cfn2iyj47ntjq" path="res://Player/Sprites/laserRed01.png" id="2_8ujvq"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6s4dq"]
+radius = 4.0
+height = 56.0
+
+[node name="EnemyBullet" type="CharacterBody2D" unique_id=734088611]
+collision_layer = 2
+script = ExtResource("1_4176g")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2099853809]
+texture = ExtResource("2_8ujvq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1291092511]
+shape = SubResource("CapsuleShape2D_6s4dq")
+
+[node name="VisibleNotifier" type="VisibleOnScreenNotifier2D" parent="." unique_id=761815305]
+rect = Rect2(-14, -29, 28, 59)
+
+[node name="Timer" type="Timer" parent="." unique_id=1197632846]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

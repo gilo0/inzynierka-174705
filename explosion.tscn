@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://du81xketfexpm"]
+
+[sub_resource type="Gradient" id="Gradient_xc24n"]
+offsets = PackedFloat32Array(0, 0.795082, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.07450981, 0.07450981, 0.07450981, 0, 0, 0, 0, 0.011764706)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_7rj46"]
+gradient = SubResource("Gradient_xc24n")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wrg3i"]
+particle_flag_disable_z = true
+inherit_velocity_ratio = 0.129
+spread = 180.0
+initial_velocity_min = 365.6
+initial_velocity_max = 403.22998
+gravity = Vector3(0, 98, 0)
+scale_min = 5.0
+scale_max = 6.0
+color = Color(1, 0.8352941, 0.02745098, 1)
+color_ramp = SubResource("GradientTexture1D_7rj46")
+hue_variation_min = -0.08000002
+hue_variation_max = 0.06999998
+
+[node name="Explosion" type="GPUParticles2D" unique_id=620416687]
+z_index = 10
+emitting = false
+amount = 30
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+collision_base_size = 29.13
+trail_enabled = true
+trail_sections = 2
+trail_section_subdivisions = 3
+process_material = SubResource("ParticleProcessMaterial_wrg3i")

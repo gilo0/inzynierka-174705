@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://wyjp5nvsm12n"]
+
+[ext_resource type="Texture2D" uid="uid://cfn2iyj47ntjq" path="res://Player/Sprites/laserRed01.png" id="1_kxw81"]
+[ext_resource type="Script" uid="uid://crh2sksb2vavs" path="res://Player/bullet.gd" id="1_tqmay"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wrg3i"]
+radius = 4.0
+height = 56.0
+
+[node name="Bullet" type="CharacterBody2D" unique_id=357277588]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_tqmay")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=171084343]
+texture = ExtResource("1_kxw81")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=512624712]
+shape = SubResource("CapsuleShape2D_wrg3i")
+
+[node name="VisibleNotifier" type="VisibleOnScreenNotifier2D" parent="." unique_id=800138622]
+rect = Rect2(-14, -29, 28, 59)
+
+[node name="DeathTimer" type="Timer" parent="." unique_id=982466964]
+
+[connection signal="screen_exited" from="VisibleNotifier" to="." method="_on_visible_notifier_screen_exited"]

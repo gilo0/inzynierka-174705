@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://xaeonx7olmai"]
+
+[ext_resource type="Script" uid="uid://b23c458ojg5bw" path="res://World/Enemies/enemy.gd" id="1_xc24n"]
+[ext_resource type="Texture2D" uid="uid://bxmb3bp5bo17e" path="res://Resources/Enemies/basic.jpg" id="2_h142t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wrg3i"]
+size = Vector2(62, 69)
+
+[sub_resource type="Gradient" id="Gradient_xc24n"]
+offsets = PackedFloat32Array(0, 0.795082, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.07450981, 0.07450981, 0.07450981, 0, 0, 0, 0, 0.011764706)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xc24n"]
+gradient = SubResource("Gradient_xc24n")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wrg3i"]
+particle_flag_disable_z = true
+inherit_velocity_ratio = 0.129
+spread = 180.0
+initial_velocity_min = 107.54
+initial_velocity_max = 145.17
+gravity = Vector3(0, 98, 0)
+scale_min = 2.0
+scale_max = 3.0
+color = Color(1, 0.8352941, 0.02745098, 1)
+color_ramp = SubResource("GradientTexture1D_xc24n")
+hue_variation_min = -0.08000002
+hue_variation_max = 0.06999998
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1268365265]
+collision_layer = 4
+script = ExtResource("1_xc24n")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2000539128]
+position = Vector2(0, -3.8146973e-06)
+scale = Vector2(0.095679, 0.09567902)
+texture = ExtResource("2_h142t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2060460325]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_wrg3i")
+
+[node name="Timer" type="Timer" parent="." unique_id=1364814278]
+autostart = true
+
+[node name="Explosion" type="GPUParticles2D" parent="." unique_id=420197866]
+z_index = 10
+emitting = false
+amount = 12
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+collision_base_size = 29.13
+trail_enabled = true
+trail_sections = 2
+trail_section_subdivisions = 3
+process_material = SubResource("ParticleProcessMaterial_wrg3i")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

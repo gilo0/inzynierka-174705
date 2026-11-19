@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dy64x2qtwcf8o"]
+
+[ext_resource type="Script" uid="uid://grpk43ewht0h" path="res://main_menu.gd" id="1_06t4h"]
+[ext_resource type="PackedScene" uid="uid://clga2ni10ef5i" path="res://transition.tscn" id="2_7vrkn"]
+
+[node name="MainMenu" type="Node2D" unique_id=583166152]
+script = ExtResource("1_06t4h")
+
+[node name="Buttons" type="Control" parent="." unique_id=459195622]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Start" type="Button" parent="Buttons" unique_id=471074189]
+layout_mode = 0
+offset_left = 747.0
+offset_top = 198.0
+offset_right = 1062.0
+offset_bottom = 300.0
+text = "SPIELE!!!!"
+
+[node name="Options" type="Button" parent="Buttons" unique_id=1404859090]
+layout_mode = 0
+offset_left = 841.0
+offset_top = 376.0
+offset_right = 1033.0
+offset_bottom = 522.0
+text = "options pa options nie"
+
+[node name="Quit" type="Button" parent="Buttons" unique_id=510739901]
+layout_mode = 0
+offset_left = 679.0
+offset_top = 601.0
+offset_right = 1151.0
+offset_bottom = 761.0
+text = "wyjdz (nie chcesz)"
+
+[node name="Transition" parent="." unique_id=1275872673 instance=ExtResource("2_7vrkn")]
+visible = false
+
+[node name="Timer" type="Timer" parent="Transition" unique_id=243019588]
+
+[node name="TextEdit" type="TextEdit" parent="." unique_id=623037279]
+offset_left = 766.0
+offset_top = 57.0
+offset_right = 980.0
+offset_bottom = 129.0
+text = "Kurka Kosmiczna - WIP"
+
+[connection signal="pressed" from="Buttons/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Buttons/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="Buttons/Quit" to="." method="_on_quit_pressed"]
