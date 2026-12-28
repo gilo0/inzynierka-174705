@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://blqj58diiwyac" path="res://Resources/space.jpg" id="3_3f78f"]
 [ext_resource type="Texture2D" uid="uid://fnghiynu1xat" path="res://Resources/UI_background.svg" id="3_j8job"]
 [ext_resource type="Texture2D" uid="uid://c6285xy78c6m2" path="res://Resources/Player/ship.png" id="5_bkhv4"]
+[ext_resource type="Texture2D" uid="uid://bo7u8krabpbag" path="res://icon.svg" id="6_bkhv4"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_wrg3i"]
 normal = Vector2(1, 0)
@@ -38,9 +39,10 @@ position = Vector2(1044, 521)
 scale = Vector2(1.105, 1.105)
 texture = ExtResource("3_3f78f")
 
-[node name="Player" parent="." unique_id=3066358 node_paths=PackedStringArray("life_counter") instance=ExtResource("1_62w18")]
+[node name="Player" parent="." unique_id=3066358 node_paths=PackedStringArray("life_counter", "upgrade_counter") instance=ExtResource("1_62w18")]
 position = Vector2(837, 894)
-life_counter = NodePath("../UI background/Lives/Label")
+life_counter = NodePath("../UI background/Lives/LivesCount")
+upgrade_counter = NodePath("../UI background/UpgradeLevel/UpgradeLevel")
 
 [node name="WorldBorders" type="StaticBody2D" parent="." unique_id=185149801]
 position = Vector2(-34, 533)
@@ -69,7 +71,7 @@ position = Vector2(-624.4622, -2381.1997)
 scale = Vector2(2.8248222, 2.8248217)
 texture = ExtResource("5_bkhv4")
 
-[node name="Label" type="Label" parent="UI background/Lives" unique_id=1127857647]
+[node name="LivesCount" type="Label" parent="UI background/Lives" unique_id=1127857647]
 anchors_preset = -1
 anchor_right = 0.5
 anchor_bottom = 0.31300002
@@ -78,3 +80,44 @@ offset_top = -79.31532
 offset_right = 119.94861
 offset_bottom = 0.092674255
 label_settings = SubResource("LabelSettings_k8do8")
+
+[node name="UpgradeLevel" type="Sprite2D" parent="UI background" unique_id=1900204662]
+position = Vector2(-635.0468, -1610.0454)
+scale = Vector2(3.9089534, 3.9089534)
+texture = ExtResource("6_bkhv4")
+
+[node name="UpgradeLevel" type="Label" parent="UI background/UpgradeLevel" unique_id=706426937]
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 0.31300002
+offset_left = 102.8909
+offset_top = -71.98014
+offset_right = 118.76688
+offset_bottom = 26.584335
+label_settings = SubResource("LabelSettings_k8do8")
+
+[node name="Timer" type="Timer" parent="." unique_id=1860597867]
+
+[node name="marker1" type="Marker2D" parent="." unique_id=2096604772]
+position = Vector2(62, -23)
+
+[node name="marker2" type="Marker2D" parent="." unique_id=504181906]
+position = Vector2(240, -22)
+
+[node name="marker3" type="Marker2D" parent="." unique_id=1843655944]
+position = Vector2(444, -20)
+
+[node name="marker4" type="Marker2D" parent="." unique_id=1314815391]
+position = Vector2(655, -24)
+
+[node name="marker5" type="Marker2D" parent="." unique_id=2121937209]
+position = Vector2(833, -26)
+
+[node name="marker6" type="Marker2D" parent="." unique_id=594639185]
+position = Vector2(1009, -28)
+
+[node name="marker7" type="Marker2D" parent="." unique_id=1472125335]
+position = Vector2(1194, -33)
+
+[node name="marker8" type="Marker2D" parent="." unique_id=421810689]
+position = Vector2(1367, -31)

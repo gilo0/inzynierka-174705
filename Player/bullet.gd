@@ -10,17 +10,12 @@ extends CharacterBody2D
 @export var damage : float = 1.0
 
 func _physics_process(delta):
-	move(delta)
-	var collision = move_and_collide(direction * speed * delta)
+	var collision = move_and_collide(direction.normalized() * speed * delta)
 	if collision:
 		var collider = collision.get_collider()
-		if collider is Enemy:
+		if collider and collider.has_method("take_damage"):
 			collider.take_damage(damage)
 		queue_free()
-
-	
-func move(delta):
-	move_and_collide(direction * speed * delta)
 
 func _on_visible_notifier_screen_exited() -> void:
 	queue_free()

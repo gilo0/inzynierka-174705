@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://hxqexfpb6edf"]
+
+[ext_resource type="Script" uid="uid://dthor508877jv" path="res://World/Enemies/enemy_2_bullet.gd" id="1_l6crj"]
+[ext_resource type="Texture2D" uid="uid://resufhp12ssw" path="res://Resources/Projectiles/EnemyBullet/enemy_bullet.svg" id="2_l6crj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8okv4"]
+
+[node name="enemy_2_bullet" type="CharacterBody2D" unique_id=551402686]
+collision_layer = 2
+script = ExtResource("1_l6crj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=231734499]
+position = Vector2(4.7683716e-07, 9.536743e-07)
+scale = Vector2(0.046421666, 0.046421666)
+texture = ExtResource("2_l6crj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1927242444]
+shape = SubResource("CircleShape2D_8okv4")
+
+[node name="VisibleNotifier" type="VisibleOnScreenNotifier2D" parent="." unique_id=8158143]
+rect = Rect2(-12, -12, 24, 24)
+
+[node name="Timer" type="Timer" parent="." unique_id=1671840749]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

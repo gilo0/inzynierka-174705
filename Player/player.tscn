@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" uid="uid://70y6xlnijyd4" path="res://Player/player.gd" id="1_4ntmi"]
 [ext_resource type="Texture2D" uid="uid://c6285xy78c6m2" path="res://Resources/Player/ship.png" id="2_4ntmi"]
+[ext_resource type="PackedScene" uid="uid://d0ya2l2ri81uy" path="res://Player/bullet_manager.tscn" id="3_gwnis"]
+[ext_resource type="Script" uid="uid://dm0uprctd4r3h" path="res://Player/bullet_manager.gd" id="4_k53q1"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wrg3i"]
-radius = 12.0415945
+radius = 9.0
 
 [sub_resource type="Gradient" id="Gradient_4ntmi"]
 offsets = PackedFloat32Array(0, 0.795082, 1)
@@ -17,12 +19,12 @@ gradient = SubResource("Gradient_4ntmi")
 particle_flag_disable_z = true
 inherit_velocity_ratio = 0.129
 spread = 180.0
-initial_velocity_min = 107.54
-initial_velocity_max = 145.17
+initial_velocity_min = 172.06
+initial_velocity_max = 215.06
 gravity = Vector3(0, 98, 0)
-scale_min = 66.52
-scale_max = 66.52
-color = Color(1, 0.8352941, 0.02745098, 1)
+scale_min = 2.0
+scale_max = 3.0
+color = Color(1.540184e-06, 0.9594614, 0.9795187, 1)
 color_ramp = SubResource("GradientTexture1D_xc24n")
 hue_variation_min = -0.08000002
 hue_variation_max = 0.06999998
@@ -152,3 +154,18 @@ process_material = SubResource("ParticleProcessMaterial_btcbx")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1527398208]
 libraries/ = SubResource("AnimationLibrary_gwnis")
+
+[node name="BulletManager" parent="." unique_id=1528902107 instance=ExtResource("3_gwnis")]
+script = ExtResource("4_k53q1")
+
+[node name="PowerupParticles" type="GPUParticles2D" parent="." unique_id=1523234516]
+z_index = 10
+emitting = false
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+collision_base_size = 7.59
+trail_enabled = true
+trail_sections = 2
+trail_section_subdivisions = 3
+process_material = SubResource("ParticleProcessMaterial_btcbx")

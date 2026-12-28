@@ -6,10 +6,10 @@ extends CharacterBody2D
 @onready var death_timer = $Timer as Timer
 
 @export var direction : Vector2 = Vector2.DOWN
-@export var speed : float = 200.0
+@export var speed : float = 150.0
 
 func _ready():
-	direction = direction.rotated(randf_range(-0.5,0.5))
+	pass
 
 func _physics_process(delta):
 	move(delta)

@@ -4,11 +4,9 @@ extends CharacterBody2D
 @export var health : float = 1.0
 @export var current_health : float
 
-@export var speed_x : float = 50.0
-@export var amplitude : float = 20.0
-@export var speed_y : float = 30.0 
-
-
+@export var speed_x : float = 30.0
+@export var amplitude : float = 5.0
+@export var speed_y : float = 20.0 
 
 @onready var sprite_2d = $Sprite2D
 @onready var timer = $Timer
@@ -18,7 +16,7 @@ var bullet_scene = load("res://World/Enemies/enemy_bullet.tscn")
 var start_x : float
 
 func _ready() -> void:
-	timer.wait_time = 1
+	timer.wait_time = 2
 	current_health = health
 	start_x = global_position.x
 

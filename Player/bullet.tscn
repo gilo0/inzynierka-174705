@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://wyjp5nvsm12n"]
 
-[ext_resource type="Texture2D" uid="uid://cfn2iyj47ntjq" path="res://Player/Sprites/laserRed01.png" id="1_kxw81"]
 [ext_resource type="Script" uid="uid://crh2sksb2vavs" path="res://Player/bullet.gd" id="1_tqmay"]
+[ext_resource type="Texture2D" uid="uid://ditrikli6ou8w" path="res://Resources/Projectiles/Bullet/bullet_1.svg" id="2_tqmay"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wrg3i"]
 radius = 4.0
@@ -13,7 +13,9 @@ collision_mask = 4
 script = ExtResource("1_tqmay")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=171084343]
-texture = ExtResource("1_kxw81")
+position = Vector2(-3.5762787e-07, 1.66893e-06)
+scale = Vector2(0.058823526, 0.07506703)
+texture = ExtResource("2_tqmay")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=512624712]
 shape = SubResource("CapsuleShape2D_wrg3i")

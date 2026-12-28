@@ -2,9 +2,30 @@
 
 [ext_resource type="Script" uid="uid://grpk43ewht0h" path="res://main_menu.gd" id="1_06t4h"]
 [ext_resource type="PackedScene" uid="uid://clga2ni10ef5i" path="res://transition.tscn" id="2_7vrkn"]
+[ext_resource type="Texture2D" uid="uid://ct4rtfyc2yu4a" path="res://menu_background.png" id="2_nlkkf"]
+[ext_resource type="Texture2D" uid="uid://dyqr33r50xebn" path="res://Resources/Main menu/Graj_active.png" id="4_qe12f"]
+[ext_resource type="Texture2D" uid="uid://bhplcba7ocfa" path="res://Resources/Main menu/Opcje.png" id="5_cm266"]
+[ext_resource type="Texture2D" uid="uid://k7k2ck2oivvb" path="res://Resources/Main menu/Opcje_active.png" id="6_g8g3n"]
+[ext_resource type="Texture2D" uid="uid://cghg2eeflq7ut" path="res://Resources/Main menu/logo.png" id="6_nlkkf"]
+[ext_resource type="Texture2D" uid="uid://cc26mxn76dwnb" path="res://Resources/Main menu/Hala sławy.png" id="7_8u0te"]
+[ext_resource type="Texture2D" uid="uid://lgsmowke0b1k" path="res://Resources/Main menu/Hala sławy_acrive.png" id="8_oiatc"]
+[ext_resource type="Texture2D" uid="uid://fgkufeio77d5" path="res://Resources/Main menu/Wyjście.png" id="9_mg3m2"]
+[ext_resource type="Texture2D" uid="uid://oyo7yag2wmn1" path="res://Resources/Main menu/Rectangle 2.png" id="12_ojb7r"]
+[ext_resource type="Texture2D" uid="uid://cqs3od7cc6rfb" path="res://Resources/Main menu/Rozpocznij grę.png" id="14_7bbuq"]
+[ext_resource type="Texture2D" uid="uid://dt38cqxn1guos" path="res://Resources/Main menu/rozpocznij grę_active.png" id="14_cm266"]
+[ext_resource type="Texture2D" uid="uid://cbfh4x4joqvsy" path="res://Resources/Main menu/Imię.png" id="15_saq78"]
+
+[sub_resource type="Theme" id="Theme_8uw0o"]
+default_font_size = 128
 
 [node name="MainMenu" type="Node2D" unique_id=583166152]
 script = ExtResource("1_06t4h")
+
+[node name="MenuBackground" type="Sprite2D" parent="." unique_id=1973212650]
+z_index = -5
+position = Vector2(945.00006, 511.00003)
+scale = Vector2(0.6196557, 0.6937834)
+texture = ExtResource("2_nlkkf")
 
 [node name="Buttons" type="Control" parent="." unique_id=459195622]
 layout_mode = 3
@@ -12,42 +33,93 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Start" type="Button" parent="Buttons" unique_id=471074189]
+[node name="Graj" type="TextureButton" parent="Buttons" unique_id=2115765378]
 layout_mode = 0
-offset_left = 747.0
-offset_top = 198.0
-offset_right = 1062.0
-offset_bottom = 300.0
-text = "SPIELE!!!!"
+offset_left = 78.0
+offset_top = 328.0
+offset_right = 276.0214
+offset_bottom = 443.0
+texture_normal = ExtResource("4_qe12f")
+texture_pressed = ExtResource("4_qe12f")
+texture_hover = ExtResource("4_qe12f")
+ignore_texture_size = true
+stretch_mode = 0
 
-[node name="Options" type="Button" parent="Buttons" unique_id=1404859090]
+[node name="Opcje" type="TextureButton" parent="Buttons" unique_id=1247849106]
 layout_mode = 0
-offset_left = 841.0
-offset_top = 376.0
-offset_right = 1033.0
-offset_bottom = 522.0
-text = "options pa options nie"
+offset_left = 88.0
+offset_top = 516.0
+offset_right = 315.32904
+offset_bottom = 608.0
+texture_normal = ExtResource("5_cm266")
+texture_pressed = ExtResource("6_g8g3n")
+texture_hover = ExtResource("6_g8g3n")
+ignore_texture_size = true
+stretch_mode = 0
 
-[node name="Quit" type="Button" parent="Buttons" unique_id=510739901]
+[node name="HalaSlawy" type="TextureButton" parent="Buttons" unique_id=1675842969]
 layout_mode = 0
-offset_left = 679.0
-offset_top = 601.0
-offset_right = 1151.0
-offset_bottom = 761.0
-text = "wyjdz (nie chcesz)"
+offset_left = 89.0
+offset_top = 702.0
+offset_right = 540.92566
+offset_bottom = 793.0
+texture_normal = ExtResource("7_8u0te")
+texture_pressed = ExtResource("8_oiatc")
+texture_hover = ExtResource("8_oiatc")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Wyjscie" type="TextureButton" parent="Buttons" unique_id=988713190]
+layout_mode = 0
+offset_left = 85.0
+offset_top = 886.0
+offset_right = 430.8291
+offset_bottom = 987.0
+texture_normal = ExtResource("9_mg3m2")
+texture_pressed = ExtResource("9_mg3m2")
+texture_hover = ExtResource("9_mg3m2")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="Transition" parent="." unique_id=1275872673 instance=ExtResource("2_7vrkn")]
 visible = false
 
 [node name="Timer" type="Timer" parent="Transition" unique_id=243019588]
 
-[node name="TextEdit" type="TextEdit" parent="." unique_id=623037279]
-offset_left = 766.0
-offset_top = 57.0
-offset_right = 980.0
-offset_bottom = 129.0
-text = "Kurka Kosmiczna - WIP"
+[node name="GameLogo" type="TextureRect" parent="." unique_id=1427556639]
+offset_left = 896.0
+offset_top = 55.0
+offset_right = 1835.2452
+offset_bottom = 150.0
+texture = ExtResource("6_nlkkf")
+expand_mode = 1
 
-[connection signal="pressed" from="Buttons/Start" to="." method="_on_start_pressed"]
-[connection signal="pressed" from="Buttons/Options" to="." method="_on_options_pressed"]
-[connection signal="pressed" from="Buttons/Quit" to="." method="_on_quit_pressed"]
+[node name="GrajWindow" type="Sprite2D" parent="." unique_id=123204790]
+position = Vector2(1322.0001, 644.00006)
+scale = Vector2(0.58235294, 0.58235294)
+texture = ExtResource("12_ojb7r")
+
+[node name="RozpocznijGre" type="TextureButton" parent="GrajWindow" unique_id=580443658]
+offset_left = -827.67694
+offset_top = 327.97968
+offset_right = 812.32306
+offset_bottom = 583.97974
+texture_normal = ExtResource("14_7bbuq")
+texture_pressed = ExtResource("14_cm266")
+texture_hover = ExtResource("14_cm266")
+
+[node name="TextEdit" type="TextEdit" parent="GrajWindow" unique_id=654508927]
+offset_left = -819.09125
+offset_top = -317.67688
+offset_right = 812.222
+offset_bottom = -24.040466
+theme = SubResource("Theme_8uw0o")
+placeholder_text = "Wpisz swoje imię"
+
+[node name="Imie" type="Sprite2D" parent="GrajWindow" unique_id=1166069466]
+position = Vector2(-674.8487, -443.03043)
+texture = ExtResource("15_saq78")
+
+[connection signal="pressed" from="Buttons/Graj" to="." method="_on_graj_pressed"]
+[connection signal="pressed" from="Buttons/Wyjscie" to="." method="_on_wyjscie_pressed"]
+[connection signal="pressed" from="GrajWindow/RozpocznijGre" to="." method="_on_rozpocznij_gre_pressed"]

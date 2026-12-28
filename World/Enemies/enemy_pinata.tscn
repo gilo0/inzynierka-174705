@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bv5ij46x7iyhv"]
+
+[ext_resource type="Script" uid="uid://cdsrfoo7wm8xl" path="res://World/Enemies/enemy_pinata.gd" id="1_eykay"]
+[ext_resource type="Texture2D" uid="uid://bxmb3bp5bo17e" path="res://Resources/Enemies/basic.jpg" id="2_s8ac3"]
+
+[sub_resource type="Gradient" id="Gradient_8rno2"]
+offsets = PackedFloat32Array(0, 0.795082, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.07450981, 0.07450981, 0.07450981, 0, 0, 0, 0, 0.011764706)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xc24n"]
+gradient = SubResource("Gradient_8rno2")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_w8oo0"]
+particle_flag_disable_z = true
+inherit_velocity_ratio = 0.129
+spread = 180.0
+initial_velocity_min = 107.54
+initial_velocity_max = 145.17
+gravity = Vector3(0, 98, 0)
+scale_min = 2.0
+scale_max = 3.0
+color = Color(1, 0.8352941, 0.02745098, 1)
+color_ramp = SubResource("GradientTexture1D_xc24n")
+hue_variation_min = -0.08000002
+hue_variation_max = 0.06999998
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wrg3i"]
+size = Vector2(648.0001, 710.7096)
+
+[node name="EnemyPinata" type="CharacterBody2D" unique_id=1156871870]
+collision_layer = 4
+script = ExtResource("1_eykay")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=474553191]
+position = Vector2(0, -3.8146973e-06)
+scale = Vector2(0.095679, 0.09567902)
+texture = ExtResource("2_s8ac3")
+
+[node name="Timer" type="Timer" parent="." unique_id=531737930]
+wait_time = 1.5
+autostart = true
+
+[node name="Explosion" type="GPUParticles2D" parent="." unique_id=2044539327]
+z_index = 10
+emitting = false
+amount = 12
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+collision_base_size = 29.13
+trail_enabled = true
+trail_sections = 2
+trail_section_subdivisions = 3
+process_material = SubResource("ParticleProcessMaterial_w8oo0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=661775166]
+position = Vector2(0, 1.9073486e-06)
+scale = Vector2(0.095679, 0.09567902)
+shape = SubResource("RectangleShape2D_wrg3i")
