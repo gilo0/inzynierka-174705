@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://fnghiynu1xat" path="res://Resources/UI_background.svg" id="3_j8job"]
 [ext_resource type="Texture2D" uid="uid://c6285xy78c6m2" path="res://Resources/Player/ship.png" id="5_bkhv4"]
 [ext_resource type="Texture2D" uid="uid://bo7u8krabpbag" path="res://icon.svg" id="6_bkhv4"]
+[ext_resource type="Script" uid="uid://bp6jmpgyj22bp" path="res://World/spawn_manager.gd" id="7_yf0ba"]
+[ext_resource type="Script" uid="uid://c11eackd7grvh" path="res://World/game_over_layer.gd" id="8_eidgh"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_wrg3i"]
 normal = Vector2(1, 0)
@@ -24,6 +26,14 @@ distance = -1585.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_k8do8"]
 font_size = 100
+
+[sub_resource type="LabelSettings" id="LabelSettings_bkhv4"]
+font_size = 250
+outline_size = 2
+outline_color = Color(0.3125657, 0.5419128, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wrg3i"]
+font_size = 150
 
 [node name="World" type="Node2D" unique_id=1985135892]
 script = ExtResource("1_k8do8")
@@ -77,7 +87,7 @@ anchor_right = 0.5
 anchor_bottom = 0.31300002
 offset_left = 147.99937
 offset_top = -79.31532
-offset_right = 119.94861
+offset_right = 110.581406
 offset_bottom = 0.092674255
 label_settings = SubResource("LabelSettings_k8do8")
 
@@ -88,36 +98,117 @@ texture = ExtResource("6_bkhv4")
 
 [node name="UpgradeLevel" type="Label" parent="UI background/UpgradeLevel" unique_id=706426937]
 anchors_preset = -1
-anchor_right = 0.5
+anchor_right = 0.61600006
 anchor_bottom = 0.31300002
 offset_left = 102.8909
 offset_top = -71.98014
-offset_right = 118.76688
-offset_bottom = 26.584335
+offset_right = 74.134445
+offset_bottom = 24.955856
 label_settings = SubResource("LabelSettings_k8do8")
+
+[node name="PlayerName" type="Label" parent="UI background" unique_id=671400016]
+offset_left = -857.3127
+offset_top = 2303.0427
+offset_right = 762.0535
+offset_bottom = 2626.094
+label_settings = SubResource("LabelSettings_bkhv4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Score" type="Label" parent="UI background" unique_id=1053323233]
+offset_left = -941.98584
+offset_top = 1938.3079
+offset_right = 841.43506
+offset_bottom = 2303.0432
+label_settings = SubResource("LabelSettings_wrg3i")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Timer" type="Timer" parent="." unique_id=1860597867]
 
 [node name="marker1" type="Marker2D" parent="." unique_id=2096604772]
-position = Vector2(62, -23)
+position = Vector2(64, -53)
 
 [node name="marker2" type="Marker2D" parent="." unique_id=504181906]
-position = Vector2(240, -22)
+position = Vector2(228, -54)
 
 [node name="marker3" type="Marker2D" parent="." unique_id=1843655944]
-position = Vector2(444, -20)
+position = Vector2(422, -57)
 
 [node name="marker4" type="Marker2D" parent="." unique_id=1314815391]
-position = Vector2(655, -24)
+position = Vector2(629, -56)
 
 [node name="marker5" type="Marker2D" parent="." unique_id=2121937209]
-position = Vector2(833, -26)
+position = Vector2(835, -58)
 
 [node name="marker6" type="Marker2D" parent="." unique_id=594639185]
-position = Vector2(1009, -28)
+position = Vector2(1020, -56)
 
 [node name="marker7" type="Marker2D" parent="." unique_id=1472125335]
-position = Vector2(1194, -33)
+position = Vector2(1204, -60)
 
 [node name="marker8" type="Marker2D" parent="." unique_id=421810689]
-position = Vector2(1367, -31)
+position = Vector2(1386, -59)
+
+[node name="SpawnManager" type="Node2D" parent="." unique_id=1355482938]
+script = ExtResource("7_yf0ba")
+
+[node name="GameOverLayer" type="CanvasLayer" parent="." unique_id=1646397316]
+process_mode = 3
+layer = 10
+visible = false
+script = ExtResource("8_eidgh")
+
+[node name="Overlay" type="ColorRect" parent="GameOverLayer" unique_id=580580044]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.14509805)
+
+[node name="Panel" type="Panel" parent="GameOverLayer" unique_id=1654537404]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -250.0
+offset_right = 400.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="TitleLabel" type="Label" parent="GameOverLayer/Panel" unique_id=2079949513]
+layout_mode = 0
+offset_left = 344.0
+offset_top = 16.0
+offset_right = 463.0
+offset_bottom = 71.0
+text = "KONIEC GRY"
+
+[node name="ScoreLabel" type="Label" parent="GameOverLayer/Panel" unique_id=2094656530]
+layout_mode = 0
+offset_left = 111.0
+offset_top = 80.0
+offset_right = 678.0
+offset_bottom = 195.0
+
+[node name="Restart" type="Button" parent="GameOverLayer/Panel" unique_id=2050465999]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 383.0
+offset_right = 307.0
+offset_bottom = 474.0
+text = "Restart"
+
+[node name="MainMenu" type="Button" parent="GameOverLayer/Panel" unique_id=1408249094]
+layout_mode = 0
+offset_left = 465.0
+offset_top = 384.0
+offset_right = 740.0
+offset_bottom = 475.0
+text = "Menu główne"

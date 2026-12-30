@@ -14,6 +14,8 @@ func _physics_process(delta):
 		var collider = collision.get_collider()
 		if collider and collider.has_method("powerup"):
 			collider.powerup()
+			GameData.add_score(1000)
 		queue_free()
-func _on_visible_notifier_screen_exited() -> void:
+
+func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 	queue_free()

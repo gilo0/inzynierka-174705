@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://ce5e8bmyqyxx3"]
+
+[ext_resource type="Texture2D" uid="uid://bxmb3bp5bo17e" path="res://Resources/Enemies/basic.jpg" id="1_3a5co"]
+[ext_resource type="Script" uid="uid://cdkycvuf24b3d" path="res://World/Enemies/enemy_boss.gd" id="1_fus38"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wrg3i"]
+size = Vector2(162, 180)
+
+[sub_resource type="Gradient" id="Gradient_xc24n"]
+offsets = PackedFloat32Array(0, 0.795082, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.07450981, 0.07450981, 0.07450981, 0, 0, 0, 0, 0.011764706)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xc24n"]
+gradient = SubResource("Gradient_xc24n")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wrg3i"]
+particle_flag_disable_z = true
+inherit_velocity_ratio = 0.129
+spread = 180.0
+initial_velocity_min = 107.54
+initial_velocity_max = 145.17
+gravity = Vector3(0, 98, 0)
+scale_min = 4.0
+scale_max = 5.0
+color = Color(1, 0.8352941, 0.02745098, 1)
+color_ramp = SubResource("GradientTexture1D_xc24n")
+hue_variation_min = -0.08000002
+hue_variation_max = 0.06999998
+
+[node name="EnemyBoss" type="CharacterBody2D" unique_id=1268365265]
+collision_layer = 4
+script = ExtResource("1_fus38")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2000539128]
+position = Vector2(-6.556511e-07, -1.0073185e-05)
+scale = Vector2(0.24999999, 0.25)
+texture = ExtResource("1_3a5co")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2060460325]
+shape = SubResource("RectangleShape2D_wrg3i")
+
+[node name="Timer" type="Timer" parent="." unique_id=1364814278]
+wait_time = 1.5
+autostart = true
+
+[node name="Explosion" type="GPUParticles2D" parent="." unique_id=420197866]
+z_index = 10
+emitting = false
+amount = 20
+lifetime = 0.62
+one_shot = true
+speed_scale = 1.5
+explosiveness = 1.0
+collision_base_size = 29.13
+trail_enabled = true
+trail_lifetime = 0.79
+trail_sections = 3
+trail_section_subdivisions = 3
+process_material = SubResource("ParticleProcessMaterial_wrg3i")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

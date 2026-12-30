@@ -7,17 +7,17 @@ extends CharacterBody2D
 @onready var player = get_node("../World/Player")
 
 @export var direction : Vector2 = Vector2.DOWN
-@export var speed : float = 150.0
+@export var speed : float = 350.0
 
 @export var cp_mult: float = 10
 var cp: float
 
 func _ready():
+	add_to_group("enemy_bullet")
 	cp = global_position.x
 	pass
 
 func _physics_process(delta):
-	move(delta)
 	var collision = move_and_collide(direction * speed * delta)
 	if collision:
 		var collider = collision.get_collider()
@@ -28,9 +28,6 @@ func _physics_process(delta):
 			queue_free()
 		
 
-	
-func move(delta):
-	move_and_collide(direction * speed * delta)
 
 func _on_visible_notifier_screen_exited() -> void:
 	queue_free()

@@ -7,25 +7,29 @@ extends CharacterBody2D
 @export var speed_x : float = 30.0
 @export var amplitude : float = 15.0
 @export var speed_y : float = 45.0 
+@export var score_value: int = 200
 
 @onready var sprite_2d = $Sprite2D
 @onready var timer = $Timer
 @onready var explosion = $Explosion
 
+var time_elapsed : float = 0.0
+var phase_offset : float = 0.0
 var bullet_scene = load("res://World/Enemies/enemy_2_bullet.tscn")
 var start_x : float
 var bullet_rotation : float = -0.5
 var adding : bool = true
+var is_dead : bool = false
 
 func _ready() -> void:
-	timer.wait_time = 1.5
+	timer.wait_time = 1.5 #cooldown strzalu
 	current_health = health
 	start_x = global_position.x
+	phase_offset = randf_range(0.0, TAU) #losowe miejsce na sinusoidzie
 
 func _process(delta: float) -> void:
-	var time = Time.get_ticks_msec() / 1000.0
-	global_position.x = start_x + sin(time * (speed_x / 50.0)) * amplitude
-	
+	time_elapsed += delta
+	global_position.x = start_x + sin(time_elapsed * (speed_x / 50.0) + phase_offset) * amplitude
 	global_position.y += speed_y * delta
 	
 	if global_position.y > 1100:
@@ -40,12 +44,21 @@ func _process(delta: float) -> void:
 	
 	
 func take_damage(damage):
+	if is_dead:
+		return
 	current_health -= damage
-	print("ouch")
 	if current_health <= 0:
 		death()
+	else:
+		shake_sprite()
 
 func death():
+	if is_dead:
+		return
+	is_dead = true
+	collision_layer = 0
+	collision_mask = 0
+	GameData.add_score(score_value)
 	explosion.reparent(get_tree().current_scene)
 	explosion.emitting = true
 	var particle_lifetime = explosion.lifetime+1
@@ -64,5 +77,12 @@ func _on_timer_timeout() -> void:
 			bullet_rotation = -0.5
 		else:
 			bullet_rotation += 0.5
+			
+func shake_sprite() -> void:
+	sprite_2d.modulate = Color(2.2, 2.2, 2.2, 1.0)
+	get_tree().create_timer(0.08).timeout.connect(func() -> void:
+		if is_instance_valid(sprite_2d):
+			sprite_2d.modulate = Color.WHITE
+	)
 		
 	

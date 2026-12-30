@@ -108,15 +108,16 @@ texture_normal = ExtResource("14_7bbuq")
 texture_pressed = ExtResource("14_cm266")
 texture_hover = ExtResource("14_cm266")
 
-[node name="TextEdit" type="TextEdit" parent="GrajWindow" unique_id=654508927]
+[node name="PlayerName" type="LineEdit" parent="GrajWindow" unique_id=2071695676]
 offset_left = -819.09125
 offset_top = -317.67688
 offset_right = 812.222
 offset_bottom = -24.040466
 theme = SubResource("Theme_8uw0o")
 placeholder_text = "Wpisz swoje imię"
+max_length = 8
 
-[node name="Imie" type="Sprite2D" parent="GrajWindow" unique_id=1166069466]
+[node name="Imie(text)" type="Sprite2D" parent="GrajWindow" unique_id=1166069466]
 position = Vector2(-674.8487, -443.03043)
 texture = ExtResource("15_saq78")
 

@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://bfcjl4t7c33oi"]
+
+[ext_resource type="Script" uid="uid://by3valp877ywf" path="res://options.gd" id="1_51314"]
+[ext_resource type="Texture2D" uid="uid://ct4rtfyc2yu4a" path="res://menu_background.png" id="2_b5xj6"]
+[ext_resource type="Texture2D" uid="uid://dyqr33r50xebn" path="res://Resources/Main menu/Graj_active.png" id="3_hwfyw"]
+[ext_resource type="Texture2D" uid="uid://cv3rlqju3tigk" path="res://Resources/Main menu/Graj.png" id="3_wq7h2"]
+[ext_resource type="Texture2D" uid="uid://bhplcba7ocfa" path="res://Resources/Main menu/Opcje.png" id="4_r1yhy"]
+[ext_resource type="Texture2D" uid="uid://k7k2ck2oivvb" path="res://Resources/Main menu/Opcje_active.png" id="5_ew8p8"]
+[ext_resource type="Texture2D" uid="uid://cc26mxn76dwnb" path="res://Resources/Main menu/Hala sławy.png" id="6_yow6a"]
+[ext_resource type="Texture2D" uid="uid://lgsmowke0b1k" path="res://Resources/Main menu/Hala sławy_acrive.png" id="7_lvx77"]
+[ext_resource type="Texture2D" uid="uid://fgkufeio77d5" path="res://Resources/Main menu/Wyjście.png" id="8_pev4m"]
+[ext_resource type="PackedScene" uid="uid://clga2ni10ef5i" path="res://transition.tscn" id="9_tpajm"]
+[ext_resource type="Texture2D" uid="uid://cghg2eeflq7ut" path="res://Resources/Main menu/logo.png" id="10_2u8my"]
+[ext_resource type="Texture2D" uid="uid://oyo7yag2wmn1" path="res://Resources/Main menu/Rectangle 2.png" id="11_ptdxp"]
+[ext_resource type="Texture2D" uid="uid://wmkp82db35wk" path="res://Resources/Main menu/Rectangle 17.png" id="13_8bfjn"]
+[ext_resource type="Texture2D" uid="uid://bkdbfmmac3wkp" path="res://Resources/Main menu/Rectangle 13.png" id="14_b5xj6"]
+
+[node name="Options" type="Node2D" unique_id=583166152]
+script = ExtResource("1_51314")
+
+[node name="MenuBackground" type="Sprite2D" parent="." unique_id=1973212650]
+z_index = -5
+position = Vector2(945.00006, 511.00003)
+scale = Vector2(0.6196557, 0.6937834)
+texture = ExtResource("2_b5xj6")
+
+[node name="Buttons" type="Control" parent="." unique_id=459195622]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Graj" type="TextureButton" parent="Buttons" unique_id=2115765378]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 328.0
+offset_right = 276.0214
+offset_bottom = 443.0
+texture_normal = ExtResource("3_wq7h2")
+texture_pressed = ExtResource("3_hwfyw")
+texture_hover = ExtResource("3_hwfyw")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Opcje" type="TextureButton" parent="Buttons" unique_id=1247849106]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 516.0
+offset_right = 315.32904
+offset_bottom = 608.0
+texture_normal = ExtResource("5_ew8p8")
+texture_pressed = ExtResource("5_ew8p8")
+texture_hover = ExtResource("5_ew8p8")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="HalaSlawy" type="TextureButton" parent="Buttons" unique_id=1675842969]
+layout_mode = 0
+offset_left = 89.0
+offset_top = 702.0
+offset_right = 540.92566
+offset_bottom = 793.0
+texture_normal = ExtResource("6_yow6a")
+texture_pressed = ExtResource("7_lvx77")
+texture_hover = ExtResource("7_lvx77")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Wyjscie" type="TextureButton" parent="Buttons" unique_id=988713190]
+layout_mode = 0
+offset_left = 85.0
+offset_top = 886.0
+offset_right = 430.8291
+offset_bottom = 987.0
+texture_normal = ExtResource("8_pev4m")
+texture_pressed = ExtResource("8_pev4m")
+texture_hover = ExtResource("8_pev4m")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Transition" parent="." unique_id=1275872673 instance=ExtResource("9_tpajm")]
+visible = false
+
+[node name="Timer" type="Timer" parent="Transition" unique_id=243019588]
+
+[node name="GameLogo" type="TextureRect" parent="." unique_id=1427556639]
+offset_left = 896.0
+offset_top = 55.0
+offset_right = 1835.2452
+offset_bottom = 150.0
+texture = ExtResource("10_2u8my")
+expand_mode = 1
+
+[node name="OptionsWindow" type="Sprite2D" parent="." unique_id=123204790]
+position = Vector2(1322.0001, 644.00006)
+scale = Vector2(0.58235294, 0.58235294)
+texture = ExtResource("11_ptdxp")
+
+[node name="Opcje(text)" type="Sprite2D" parent="OptionsWindow" unique_id=1166069466]
+position = Vector2(-674.8487, -443.03043)
+texture = ExtResource("4_r1yhy")
+
+[node name="MusicToggle" type="CheckBox" parent="OptionsWindow" unique_id=97238547]
+offset_left = -731.5154
+offset_top = -219.79808
+offset_right = -192.32336
+offset_bottom = 89.29286
+theme_override_font_sizes/font_size = 100
+theme_override_icons/checked = ExtResource("13_8bfjn")
+theme_override_icons/unchecked = ExtResource("14_b5xj6")
+text = "Music"
+alignment = 1
+icon_alignment = 1
+
+[node name="SFXToggle" type="CheckBox" parent="OptionsWindow" unique_id=1926477594]
+offset_left = -731.5154
+offset_top = 151.111
+offset_right = -192.32336
+offset_bottom = 525.45447
+theme_override_font_sizes/font_size = 100
+theme_override_icons/checked = ExtResource("13_8bfjn")
+theme_override_icons/unchecked = ExtResource("14_b5xj6")
+text = "SFX"
+alignment = 1
+icon_alignment = 1
+
+[connection signal="pressed" from="Buttons/Graj" to="." method="_on_graj_pressed"]
+[connection signal="pressed" from="Buttons/Wyjscie" to="." method="_on_wyjscie_pressed"]
