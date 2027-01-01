@@ -97,7 +97,7 @@ scale = Vector2(0.58235294, 0.58235294)
 texture = ExtResource("11_ptdxp")
 
 [node name="Opcje(text)" type="Sprite2D" parent="OptionsWindow" unique_id=1166069466]
-position = Vector2(-674.8487, -443.03043)
+position = Vector2(-650.8083, -443.03043)
 texture = ExtResource("4_r1yhy")
 
 [node name="MusicToggle" type="CheckBox" parent="OptionsWindow" unique_id=97238547]
@@ -108,7 +108,7 @@ offset_bottom = 89.29286
 theme_override_font_sizes/font_size = 100
 theme_override_icons/checked = ExtResource("13_8bfjn")
 theme_override_icons/unchecked = ExtResource("14_b5xj6")
-text = "Music"
+text = "Muzyka"
 alignment = 1
 icon_alignment = 1
 
@@ -120,9 +120,10 @@ offset_bottom = 525.45447
 theme_override_font_sizes/font_size = 100
 theme_override_icons/checked = ExtResource("13_8bfjn")
 theme_override_icons/unchecked = ExtResource("14_b5xj6")
-text = "SFX"
+text = "Efekty"
 alignment = 1
 icon_alignment = 1
 
 [connection signal="pressed" from="Buttons/Graj" to="." method="_on_graj_pressed"]
+[connection signal="pressed" from="Buttons/HalaSlawy" to="." method="_on_hala_slawy_pressed"]
 [connection signal="pressed" from="Buttons/Wyjscie" to="." method="_on_wyjscie_pressed"]

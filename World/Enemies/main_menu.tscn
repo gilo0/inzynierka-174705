@@ -123,5 +123,6 @@ texture = ExtResource("14_dufu7")
 
 [connection signal="pressed" from="Buttons/Graj" to="." method="_on_graj_pressed"]
 [connection signal="pressed" from="Buttons/Opcje" to="." method="_on_opcje_pressed"]
+[connection signal="pressed" from="Buttons/HalaSlawy" to="." method="_on_hala_slawy_pressed"]
 [connection signal="pressed" from="Buttons/Wyjscie" to="." method="_on_wyjscie_pressed"]
 [connection signal="pressed" from="GrajWindow/RozpocznijGre" to="." method="_on_rozpocznij_gre_pressed"]

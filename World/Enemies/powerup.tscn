@@ -1,25 +1,27 @@
 [gd_scene format=3 uid="uid://dftyeackcnny2"]
 
 [ext_resource type="Script" uid="uid://upe0460cqvpt" path="res://World/Enemies/powerup.gd" id="1_iyve7"]
-[ext_resource type="Texture2D" uid="uid://bo7u8krabpbag" path="res://icon.svg" id="1_xuulg"]
+[ext_resource type="Texture2D" uid="uid://cmesf6yi4gh65" path="res://Resources/Projectiles/powerup.png" id="2_iyve7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wrg3i"]
-size = Vector2(286.89655, 282.48276)
+size = Vector2(308.9655, 308.9655)
 
 [node name="Powerup" type="CharacterBody2D" unique_id=559237365]
 collision_layer = 2
 script = ExtResource("1_iyve7")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1520325183]
-scale = Vector2(0.2265625, 0.2265625)
-texture = ExtResource("1_xuulg")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=744535879]
+position = Vector2(0, -1.66893e-06)
 scale = Vector2(0.2265625, 0.2265625)
 shape = SubResource("RectangleShape2D_wrg3i")
 
 [node name="VisibleNotifier" type="VisibleOnScreenNotifier2D" parent="." unique_id=2038101365]
 position = Vector2(-4, -4)
-rect = Rect2(-10, -10, 28, 28)
+rect = Rect2(-17, -17, 42, 42)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1520325183]
+position = Vector2(1, 3)
+scale = Vector2(0.030000001, 0.030000001)
+texture = ExtResource("2_iyve7")
 
 [connection signal="screen_exited" from="VisibleNotifier" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

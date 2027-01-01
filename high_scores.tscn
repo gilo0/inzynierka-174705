@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://cp4ngkfwl3aec"]
+
+[ext_resource type="Script" uid="uid://chumg66wqsxro" path="res://high_scores.gd" id="1_ukv7d"]
+[ext_resource type="Texture2D" uid="uid://ct4rtfyc2yu4a" path="res://menu_background.png" id="2_18r1p"]
+[ext_resource type="Texture2D" uid="uid://cv3rlqju3tigk" path="res://Resources/Main menu/Graj.png" id="3_flkyl"]
+[ext_resource type="Texture2D" uid="uid://dyqr33r50xebn" path="res://Resources/Main menu/Graj_active.png" id="4_1x187"]
+[ext_resource type="Texture2D" uid="uid://bhplcba7ocfa" path="res://Resources/Main menu/Opcje.png" id="5_tv3lu"]
+[ext_resource type="Texture2D" uid="uid://k7k2ck2oivvb" path="res://Resources/Main menu/Opcje_active.png" id="6_ds8ar"]
+[ext_resource type="Texture2D" uid="uid://lgsmowke0b1k" path="res://Resources/Main menu/Hala sławy_acrive.png" id="7_2cpc6"]
+[ext_resource type="Texture2D" uid="uid://fgkufeio77d5" path="res://Resources/Main menu/Wyjście.png" id="8_y6ssg"]
+[ext_resource type="PackedScene" uid="uid://clga2ni10ef5i" path="res://transition.tscn" id="9_7d71t"]
+[ext_resource type="Texture2D" uid="uid://cghg2eeflq7ut" path="res://Resources/Main menu/logo.png" id="10_s8f4s"]
+[ext_resource type="Texture2D" uid="uid://oyo7yag2wmn1" path="res://Resources/Main menu/Rectangle 2.png" id="11_53m37"]
+[ext_resource type="Texture2D" uid="uid://cc26mxn76dwnb" path="res://Resources/Main menu/Hala sławy.png" id="12_ea23u"]
+
+[node name="HighScores" type="Node2D" unique_id=583166152]
+script = ExtResource("1_ukv7d")
+
+[node name="MenuBackground" type="Sprite2D" parent="." unique_id=1973212650]
+z_index = -5
+position = Vector2(945.00006, 511.00003)
+scale = Vector2(0.6196557, 0.6937834)
+texture = ExtResource("2_18r1p")
+
+[node name="Buttons" type="Control" parent="." unique_id=459195622]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Graj" type="TextureButton" parent="Buttons" unique_id=2115765378]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 328.0
+offset_right = 276.0214
+offset_bottom = 443.0
+texture_normal = ExtResource("3_flkyl")
+texture_pressed = ExtResource("4_1x187")
+texture_hover = ExtResource("4_1x187")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Opcje" type="TextureButton" parent="Buttons" unique_id=1247849106]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 516.0
+offset_right = 315.32904
+offset_bottom = 608.0
+texture_normal = ExtResource("5_tv3lu")
+texture_pressed = ExtResource("6_ds8ar")
+texture_hover = ExtResource("6_ds8ar")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="HalaSlawy" type="TextureButton" parent="Buttons" unique_id=1675842969]
+layout_mode = 0
+offset_left = 89.0
+offset_top = 702.0
+offset_right = 540.92566
+offset_bottom = 793.0
+texture_normal = ExtResource("7_2cpc6")
+texture_pressed = ExtResource("7_2cpc6")
+texture_hover = ExtResource("7_2cpc6")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Wyjscie" type="TextureButton" parent="Buttons" unique_id=988713190]
+layout_mode = 0
+offset_left = 85.0
+offset_top = 886.0
+offset_right = 430.8291
+offset_bottom = 987.0
+texture_normal = ExtResource("8_y6ssg")
+texture_pressed = ExtResource("8_y6ssg")
+texture_hover = ExtResource("8_y6ssg")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Transition" parent="." unique_id=1275872673 instance=ExtResource("9_7d71t")]
+visible = false
+
+[node name="Timer" type="Timer" parent="Transition" unique_id=243019588]
+
+[node name="GameLogo" type="TextureRect" parent="." unique_id=1427556639]
+offset_left = 896.0
+offset_top = 55.0
+offset_right = 1835.2452
+offset_bottom = 150.0
+texture = ExtResource("10_s8f4s")
+expand_mode = 1
+
+[node name="HighscoreWindow" type="Sprite2D" parent="." unique_id=123204790]
+position = Vector2(1322.0001, 644.00006)
+scale = Vector2(0.58235294, 0.58235294)
+texture = ExtResource("11_53m37")
+
+[node name="HalaSlaw(tekst)" type="Sprite2D" parent="HighscoreWindow" unique_id=1166069466]
+position = Vector2(-489.3942, -444.7476)
+texture = ExtResource("12_ea23u")
+
+[node name="HighScoreContainer" type="VBoxContainer" parent="HighscoreWindow" unique_id=1168851227]
+offset_left = -874.04065
+offset_top = -321.1112
+offset_right = 889.49475
+offset_bottom = 585.5554
+
+[node name="HighScores" type="RichTextLabel" parent="HighscoreWindow/HighScoreContainer" unique_id=787003097]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 50
+theme_override_font_sizes/bold_font_size = 60
+bbcode_enabled = true
+fit_content = true
+tab_size = 10
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Buttons/Graj" to="." method="_on_graj_pressed"]
+[connection signal="pressed" from="Buttons/Opcje" to="." method="_on_opcje_pressed"]
+[connection signal="pressed" from="Buttons/Wyjscie" to="." method="_on_wyjscie_pressed"]

@@ -1,10 +1,44 @@
 [gd_scene format=3 uid="uid://xaeonx7olmai"]
 
 [ext_resource type="Script" uid="uid://b23c458ojg5bw" path="res://World/Enemies/enemy.gd" id="1_xc24n"]
-[ext_resource type="Texture2D" uid="uid://bxmb3bp5bo17e" path="res://Resources/Enemies/basic.jpg" id="2_h142t"]
+[ext_resource type="Texture2D" uid="uid://5dj535fa6ue0" path="res://Resources/Enemies/enemy_1.png" id="2_k0jor"]
+[ext_resource type="Texture2D" uid="uid://l7w84obkyp4w" path="res://Resources/Enemies/enemy_2.png" id="3_ysy0m"]
+[ext_resource type="Texture2D" uid="uid://c4rdmmacjoa4c" path="res://Resources/Enemies/enemy_3.png" id="4_p0wn2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wrg3i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_k0jor")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ysy0m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ysy0m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_p0wn2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_p0wn2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_p0wn2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_k0jor")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_k0jor")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wrg3i"]
-size = Vector2(62, 69)
+size = Vector2(107, 69)
 
 [sub_resource type="Gradient" id="Gradient_xc24n"]
 offsets = PackedFloat32Array(0, 0.795082, 1)
@@ -31,13 +65,16 @@ hue_variation_max = 0.06999998
 collision_layer = 4
 script = ExtResource("1_xc24n")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2000539128]
-position = Vector2(0, -3.8146973e-06)
-scale = Vector2(0.095679, 0.09567902)
-texture = ExtResource("2_h142t")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=661831450]
+position = Vector2(1.999999, -1)
+scale = Vector2(0.17838983, 0.17838982)
+sprite_frames = SubResource("SpriteFrames_wrg3i")
+animation = &"idle"
+frame = 7
+frame_progress = 0.33409387
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2060460325]
-position = Vector2(0, 0.5)
+position = Vector2(0.5, 0.5)
 shape = SubResource("RectangleShape2D_wrg3i")
 
 [node name="Timer" type="Timer" parent="." unique_id=1364814278]

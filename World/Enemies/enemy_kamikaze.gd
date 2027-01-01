@@ -1,6 +1,14 @@
 class_name EnemyKamikaze
 extends CharacterBody2D
 
+const suffer_sounds: Array[AudioStream] = [
+	preload("res://Sound/SFX/enemy_suffer1.wav"),
+	preload("res://Sound/SFX/enemy_suffer2.wav"),
+	preload("res://Sound/SFX/enemy_suffer3.wav"),
+	preload("res://Sound/SFX/enemy_suffer4.wav"),
+	preload("res://Sound/SFX/enemy_suffer5.wav"),
+]
+
 @export var health : float = 2.0
 @export var current_health : float
 
@@ -53,7 +61,7 @@ func death():
 	var particle_lifetime = explosion.lifetime+1
 	var timer_node = get_tree().create_timer(particle_lifetime)
 	timer_node.timeout.connect(explosion.queue_free)
-
+	_play_suffer_sound()
 	queue_free()
 
 
@@ -64,3 +72,21 @@ func shake_sprite() -> void:
 		if is_instance_valid(sprite_2d):
 			sprite_2d.modulate = Color.WHITE
 	)
+
+func _play_suffer_sound() -> void:
+	if suffer_sounds.is_empty():
+		return
+
+	var stream: AudioStream = suffer_sounds.pick_random()
+	if stream == null:
+		return
+
+	var host := get_tree().current_scene if get_tree().current_scene != null else get_tree().root
+	var player := AudioStreamPlayer2D.new()
+	player.stream = stream
+	player.bus = &"SFX"
+	player.global_position = global_position
+	player.pitch_scale = randf_range(0.9, 1.06)
+	host.add_child(player)
+	player.finished.connect(player.queue_free)
+	player.play()

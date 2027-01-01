@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://baakt3edlar72"]
 
 [ext_resource type="Script" uid="uid://70y6xlnijyd4" path="res://Player/player.gd" id="1_4ntmi"]
-[ext_resource type="Texture2D" uid="uid://c6285xy78c6m2" path="res://Resources/Player/ship.png" id="2_4ntmi"]
+[ext_resource type="Texture2D" uid="uid://d1vrbeknp4ml4" path="res://Resources/Player/ship_new.png" id="2_gwnis"]
+[ext_resource type="Texture2D" uid="uid://s1e8ctd5su2v" path="res://Resources/Player/ship_new_left.png" id="3_fhl08"]
 [ext_resource type="PackedScene" uid="uid://d0ya2l2ri81uy" path="res://Player/bullet_manager.tscn" id="3_gwnis"]
 [ext_resource type="Script" uid="uid://dm0uprctd4r3h" path="res://Player/bullet_manager.gd" id="4_k53q1"]
+[ext_resource type="Texture2D" uid="uid://bic28ea4215js" path="res://Resources/Player/ship_new_right.png" id="4_vtle1"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wrg3i"]
-radius = 9.0
+radius = 8.062258
 
 [sub_resource type="Gradient" id="Gradient_4ntmi"]
 offsets = PackedFloat32Array(0, 0.795082, 1)
@@ -123,11 +125,15 @@ _data = {
 collision_mask = 9
 motion_mode = 1
 script = ExtResource("1_4ntmi")
+sprite_idle = ExtResource("2_gwnis")
+sprite_fly_left = ExtResource("3_fhl08")
+sprite_fly_right = ExtResource("4_vtle1")
 life = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=654139791]
-scale = Vector2(0.38920456, 0.3892045)
-texture = ExtResource("2_4ntmi")
+position = Vector2(0, 2)
+scale = Vector2(0.039692722, 0.03969273)
+texture = ExtResource("2_gwnis")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1389683491]
 light_mask = 9

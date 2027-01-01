@@ -4,6 +4,11 @@ extends CharacterBody2D
 @onready var axis = Vector2.ZERO
 @onready var bullet_manager: Node = $BulletManager
 @onready var powerup_particles = $PowerupParticles
+@onready var sprite_2d: Sprite2D = $Sprite2D
+
+@export var sprite_idle: Texture2D
+@export var sprite_fly_left: Texture2D
+@export var sprite_fly_right: Texture2D
 
 @export var max_speed = 670
 @export var acceleration = 99999
@@ -16,6 +21,10 @@ extends CharacterBody2D
 @export var death_shake_strength : float = 26.0
 @export var death_shake_duration : float = 0.45
 @export var death_shake_frequency : float = 34.0
+
+const shoot_sound: AudioStream = preload("res://Sound/SFX/player_shoot.mp3")
+const death_sound: AudioStream = preload("res://Sound/SFX/player_death.wav")
+const powerup_sound: AudioStream = preload("res://Sound/SFX/powerup.mp3")
 
 signal game_over
 
@@ -44,6 +53,7 @@ func get_input_axis():
 	
 func move(delta):
 	axis = get_input_axis()
+	_update_flight_sprite(axis.x)
 	
 	if axis == Vector2.ZERO:
 		apply_friction(friction * delta)
@@ -65,6 +75,7 @@ func apply_movement(accel):
 func shoot():
 	if Input.is_action_just_pressed("shoot"):
 		bullet_manager.fire()
+		_play_shoot_sound()
 
 func death():
 	if is_dying:
@@ -73,7 +84,7 @@ func death():
 
 	var host := get_tree().current_scene if get_tree().current_scene != null else get_tree().root
 	_trigger_death_screen_shake(host)
-
+	_play_death_sound()
 	var instance = explosion_scene.instantiate()
 	instance.global_position = global_position
 	instance.add_to_group("explosion")
@@ -147,6 +158,62 @@ func invincibility_disable():
 	set_collision_layer_value(1, true)
 	
 func powerup():
+	_play_powerup_sound()
 	powerup_particles.restart()
 	weapon_level += 1
 	upgrade_counter.text = str(weapon_level)
+	
+func _update_flight_sprite(dir_x: float) -> void:
+	if sprite_2d == null:
+		return
+
+	var target_texture := sprite_idle
+	if dir_x < 0.0 and sprite_fly_left != null:
+		target_texture = sprite_fly_left
+	elif dir_x > 0.0 and sprite_fly_right != null:
+		target_texture = sprite_fly_right
+
+	if target_texture != null and sprite_2d.texture != target_texture:
+		sprite_2d.texture = target_texture
+		
+func _play_shoot_sound() -> void:
+	var stream: AudioStream = shoot_sound
+	if stream == null:
+		return
+	var host := get_tree().current_scene if get_tree().current_scene != null else get_tree().root
+	var player := AudioStreamPlayer2D.new()
+	player.stream = stream
+	player.bus = &"SFX"
+	player.global_position = global_position
+	player.pitch_scale = randf_range(0.9, 1.06)
+	host.add_child(player)
+	player.finished.connect(player.queue_free)
+	player.play()
+	
+func _play_death_sound() -> void:
+	var stream: AudioStream = death_sound
+	if stream == null:
+		return
+	var host := get_tree().current_scene if get_tree().current_scene != null else get_tree().root
+	var player := AudioStreamPlayer2D.new()
+	player.stream = stream
+	player.bus = &"SFX"
+	player.global_position = global_position
+	player.pitch_scale = randf_range(0.9, 1.06)
+	host.add_child(player)
+	player.finished.connect(player.queue_free)
+	player.play()
+	
+func _play_powerup_sound() -> void:
+	var stream: AudioStream = powerup_sound
+	if stream == null:
+		return
+	var host := get_tree().current_scene if get_tree().current_scene != null else get_tree().root
+	var player := AudioStreamPlayer2D.new()
+	player.stream = stream
+	player.bus = &"SFX"
+	player.global_position = global_position
+	player.pitch_scale = randf_range(0.9, 1.06)
+	host.add_child(player)
+	player.finished.connect(player.queue_free)
+	player.play()

@@ -5,7 +5,7 @@ extends CharacterBody2D
 @onready var visible_notifier = $VisibleNotifier
 
 @export var direction : Vector2 = Vector2.DOWN
-@export var speed : float = 50.0
+@export var speed : float = 100.0
 
 
 func _physics_process(delta):

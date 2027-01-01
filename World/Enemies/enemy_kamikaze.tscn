@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://cm2uoa4nmxc0x"]
 
 [ext_resource type="Script" uid="uid://ciq52rp3621fd" path="res://World/Enemies/enemy_kamikaze.gd" id="1_liad7"]
-[ext_resource type="Texture2D" uid="uid://bxmb3bp5bo17e" path="res://Resources/Enemies/basic.jpg" id="1_q1vxx"]
+[ext_resource type="Texture2D" uid="uid://b3vmdy2o858ft" path="res://Resources/Enemies/kamikaze.png" id="2_liad7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wrg3i"]
-size = Vector2(62, 69)
+size = Vector2(83, 69)
 
 [sub_resource type="Gradient" id="Gradient_xc24n"]
 offsets = PackedFloat32Array(0, 0.795082, 1)
@@ -32,12 +32,12 @@ collision_layer = 4
 script = ExtResource("1_liad7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2000539128]
-position = Vector2(0, -3.8146973e-06)
-scale = Vector2(0.095679, 0.09567902)
-texture = ExtResource("1_q1vxx")
+position = Vector2(-3.8146973e-06, -1.9073486e-06)
+scale = Vector2(0.17495811, 0.17495815)
+texture = ExtResource("2_liad7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2060460325]
-position = Vector2(0, 0.5)
+position = Vector2(-1.5, 0.5)
 shape = SubResource("RectangleShape2D_wrg3i")
 
 [node name="Timer" type="Timer" parent="." unique_id=1364814278]

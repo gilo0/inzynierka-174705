@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://drb0hwaqq8xs8"]
 
 [ext_resource type="Script" uid="uid://c5qifkfl6uoxd" path="res://World/Enemies/enemy_2.gd" id="1_3ug2e"]
-[ext_resource type="Texture2D" uid="uid://bxmb3bp5bo17e" path="res://Resources/Enemies/basic.jpg" id="2_cicie"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8okv4"]
-size = Vector2(62, 69)
+[ext_resource type="Texture2D" uid="uid://5dj535fa6ue0" path="res://Resources/Enemies/enemy_1.png" id="2_w6s8u"]
+[ext_resource type="Texture2D" uid="uid://l7w84obkyp4w" path="res://Resources/Enemies/enemy_2.png" id="3_prr1w"]
+[ext_resource type="Texture2D" uid="uid://c4rdmmacjoa4c" path="res://Resources/Enemies/enemy_3.png" id="4_ccprq"]
 
 [sub_resource type="Gradient" id="Gradient_cicie"]
 offsets = PackedFloat32Array(0, 0.795082, 1)
@@ -27,18 +26,44 @@ color_ramp = SubResource("GradientTexture1D_xc24n")
 hue_variation_min = -0.08000002
 hue_variation_max = 0.06999998
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_mbasb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_w6s8u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_prr1w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_prr1w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ccprq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ccprq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ccprq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_w6s8u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_w6s8u")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_im7gc"]
+size = Vector2(107, 69)
+
 [node name="Enemy_2" type="CharacterBody2D" unique_id=984084480]
 collision_layer = 4
 script = ExtResource("1_3ug2e")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2045501664]
-position = Vector2(0, -3.8146973e-06)
-scale = Vector2(0.095679, 0.09567902)
-texture = ExtResource("2_cicie")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1081143424]
-position = Vector2(0, 0.5)
-shape = SubResource("RectangleShape2D_8okv4")
 
 [node name="Timer" type="Timer" parent="." unique_id=1623096266]
 autostart = true
@@ -55,5 +80,15 @@ trail_enabled = true
 trail_sections = 2
 trail_section_subdivisions = 3
 process_material = SubResource("ParticleProcessMaterial_w6s8u")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=852446103]
+position = Vector2(1.999999, -1)
+scale = Vector2(0.17838983, 0.17838982)
+sprite_frames = SubResource("SpriteFrames_mbasb")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1229041883]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_im7gc")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

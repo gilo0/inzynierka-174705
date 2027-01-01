@@ -22,7 +22,7 @@ signal boss_defeated
 @export var death_shake_duration : float = 3
 @export var death_shake_frequency : float = 32.0
 
-@onready var sprite_2d : Node2D = $Sprite2D
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var timer : Timer = $Timer
 @onready var explosion : GPUParticles2D = $Explosion
 
@@ -32,6 +32,7 @@ var is_entering : bool = true
 var is_dead : bool = false
 
 func _ready() -> void:
+	animated_sprite.play("idle")
 	add_to_group("enemy")
 	current_health = health
 	patrol_dir = -1.0 if randf() < 0.5 else 1.0
@@ -149,7 +150,7 @@ func _on_timer_timeout() -> void:
 
 func _fire_fan_pattern() -> void:
 	var parent := get_tree().current_scene if get_tree().current_scene != null else get_tree().root
-	var origin := global_position + Vector2(0.0, 56.0)
+	var origin := global_position + Vector2(0.0, 156.0)
 	var count := maxi(fan_bullet_count, 1)
 	var half_spread := deg_to_rad(fan_spread_deg * 0.5)
 
@@ -170,12 +171,20 @@ func _fire_fan_pattern() -> void:
 		if instance is Node2D:
 			instance.rotation = dir.angle() - PI * 0.5
 
+var _hit_tween: Tween
 func shake_sprite() -> void:
-	if sprite_2d == null:
+	var visual: CanvasItem = animated_sprite
+	if visual == null or not is_instance_valid(visual):
 		return
-	sprite_2d.modulate = Color(2.2, 2.2, 2.2, 1.0)
-	get_tree().create_timer(0.08).timeout.connect(func() -> void:
-		if is_instance_valid(sprite_2d):
-			sprite_2d.modulate = Color.WHITE
+
+	if _hit_tween != null and _hit_tween.is_valid():
+		_hit_tween.kill()
+
+	visual.modulate = Color(2.2, 2.2, 2.2, 1.0)
+	_hit_tween = create_tween()
+	_hit_tween.tween_interval(0.08)
+	_hit_tween.tween_callback(func() -> void:
+		if is_instance_valid(visual):
+			visual.modulate = Color.WHITE
 	)
 	

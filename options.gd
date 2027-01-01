@@ -2,9 +2,11 @@ extends Node2D
 
 @onready var music_toggle: CheckBox = $OptionsWindow/MusicToggle
 @onready var sfx_toggle: CheckBox = $OptionsWindow/SFXToggle
+@onready var highscores_button: TextureButton = $Buttons/HalaSlawy
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+#	highscores_button.pressed.connect(_on_hala_slawy_pressed)
 	music_toggle.button_pressed = GameData.music_enabled
 	sfx_toggle.button_pressed = GameData.sfx_enabled
 
@@ -27,3 +29,7 @@ func _on_wyjscie_pressed() -> void:
 
 func _on_graj_pressed() -> void:
 	get_tree().change_scene_to_file("res://main_menu.tscn")
+
+
+func _on_hala_slawy_pressed() -> void:
+	get_tree().change_scene_to_file("res://high_scores.tscn")

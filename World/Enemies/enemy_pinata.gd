@@ -1,6 +1,14 @@
 class_name EnemyPinata
 extends CharacterBody2D
 
+const suffer_sounds: Array[AudioStream] = [
+	preload("res://Sound/SFX/enemy_suffer1.wav"),
+	preload("res://Sound/SFX/enemy_suffer2.wav"),
+	preload("res://Sound/SFX/enemy_suffer3.wav"),
+	preload("res://Sound/SFX/enemy_suffer4.wav"),
+	preload("res://Sound/SFX/enemy_suffer5.wav"),
+]
+
 @export var health : float = 5.0
 @export var current_health : float
 
@@ -9,7 +17,7 @@ extends CharacterBody2D
 @export var speed_y : float = 10.0 
 @export var score_value: int = 50
 
-@onready var sprite_2d = $Sprite2D
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var timer = $Timer
 @onready var explosion = $Explosion
 
@@ -22,6 +30,7 @@ var is_dead : bool = false
 
 
 func _ready() -> void:
+	animated_sprite.play("idle")
 	current_health = health
 	start_x = global_position.x
 	phase_offset = randf_range(0.0, TAU) #losowe miejsce na sinusoidzie
@@ -67,11 +76,40 @@ func death():
 	get_tree().root.add_child(instance)
 	instance.position = global_position
 	timer_node.timeout.connect(explosion.queue_free)
+	_play_suffer_sound()
 	queue_free()
 
+var _hit_tween: Tween
 func shake_sprite() -> void:
-	sprite_2d.modulate = Color(2.2, 2.2, 2.2, 1.0)
-	get_tree().create_timer(0.08).timeout.connect(func() -> void:
-		if is_instance_valid(sprite_2d):
-			sprite_2d.modulate = Color.WHITE
+	var visual: CanvasItem = animated_sprite
+	if visual == null or not is_instance_valid(visual):
+		return
+
+	if _hit_tween != null and _hit_tween.is_valid():
+		_hit_tween.kill()
+
+	visual.modulate = Color(2.2, 2.2, 2.2, 1.0)
+	_hit_tween = create_tween()
+	_hit_tween.tween_interval(0.08)
+	_hit_tween.tween_callback(func() -> void:
+		if is_instance_valid(visual):
+			visual.modulate = Color.WHITE
 	)
+	
+func _play_suffer_sound() -> void:
+	if suffer_sounds.is_empty():
+		return
+
+	var stream: AudioStream = suffer_sounds.pick_random()
+	if stream == null:
+		return
+
+	var host := get_tree().current_scene if get_tree().current_scene != null else get_tree().root
+	var player := AudioStreamPlayer2D.new()
+	player.stream = stream
+	player.bus = &"SFX"
+	player.global_position = global_position
+	player.pitch_scale = randf_range(0.9, 1.06)
+	host.add_child(player)
+	player.finished.connect(player.queue_free)
+	player.play()

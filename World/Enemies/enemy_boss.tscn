@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://ce5e8bmyqyxx3"]
 
-[ext_resource type="Texture2D" uid="uid://bxmb3bp5bo17e" path="res://Resources/Enemies/basic.jpg" id="1_3a5co"]
 [ext_resource type="Script" uid="uid://cdkycvuf24b3d" path="res://World/Enemies/enemy_boss.gd" id="1_fus38"]
+[ext_resource type="Texture2D" uid="uid://cuem3jd3yvfjt" path="res://Resources/Enemies/boss_1.png" id="2_3iysv"]
+[ext_resource type="Texture2D" uid="uid://bksx0u3wxxvnk" path="res://Resources/Enemies/boss_2.png" id="3_vt5nh"]
+[ext_resource type="Texture2D" uid="uid://cknvc4h86egi6" path="res://Resources/Enemies/boss_3.png" id="4_7l22e"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wrg3i"]
-size = Vector2(162, 180)
+size = Vector2(299, 265)
 
 [sub_resource type="Gradient" id="Gradient_xc24n"]
 offsets = PackedFloat32Array(0, 0.795082, 1)
@@ -17,9 +19,9 @@ gradient = SubResource("Gradient_xc24n")
 particle_flag_disable_z = true
 inherit_velocity_ratio = 0.129
 spread = 180.0
-initial_velocity_min = 107.54
-initial_velocity_max = 145.17
-gravity = Vector3(0, 98, 0)
+initial_velocity_min = 180.0
+initial_velocity_max = 220.0
+gravity = Vector3(0, 0, 0)
 scale_min = 4.0
 scale_max = 5.0
 color = Color(1, 0.8352941, 0.02745098, 1)
@@ -27,16 +29,29 @@ color_ramp = SubResource("GradientTexture1D_xc24n")
 hue_variation_min = -0.08000002
 hue_variation_max = 0.06999998
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_wrg3i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_3iysv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_vt5nh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_7l22e")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 15.0
+}]
+
 [node name="EnemyBoss" type="CharacterBody2D" unique_id=1268365265]
 collision_layer = 4
 script = ExtResource("1_fus38")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2000539128]
-position = Vector2(-6.556511e-07, -1.0073185e-05)
-scale = Vector2(0.24999999, 0.25)
-texture = ExtResource("1_3a5co")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2060460325]
+position = Vector2(-7.5, 9.5)
 shape = SubResource("RectangleShape2D_wrg3i")
 
 [node name="Timer" type="Timer" parent="." unique_id=1364814278]
@@ -46,16 +61,23 @@ autostart = true
 [node name="Explosion" type="GPUParticles2D" parent="." unique_id=420197866]
 z_index = 10
 emitting = false
-amount = 20
-lifetime = 0.62
+amount = 150
+lifetime = 5.0
 one_shot = true
 speed_scale = 1.5
 explosiveness = 1.0
 collision_base_size = 29.13
 trail_enabled = true
 trail_lifetime = 0.79
-trail_sections = 3
+trail_sections = 2
 trail_section_subdivisions = 3
 process_material = SubResource("ParticleProcessMaterial_wrg3i")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=728877844]
+position = Vector2(1, 1.9999924)
+scale = Vector2(0.6779662, 0.6779661)
+sprite_frames = SubResource("SpriteFrames_wrg3i")
+animation = &"idle"
+frame_progress = 0.4021841
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

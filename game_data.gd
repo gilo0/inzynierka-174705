@@ -1,6 +1,6 @@
 extends Node
 
-var player_name: String = "Gracz"
+var player_name: String = "Anonim"
 signal score_changed(new_score: int)
 var score: int = 0
 var music_enabled: bool = true

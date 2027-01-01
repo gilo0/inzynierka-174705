@@ -225,9 +225,9 @@ func start_campaign() -> void:
 	#wave_intro_duo()
 #
 	#await _wait(3.5)
-	#if not is_running:
-		#return
-	#wave_single_pinata()
+	if not is_running:
+		return
+	wave_single_pinata()
 #
 	#await _wait(4.0)
 	#if not is_running:
@@ -239,16 +239,34 @@ func start_campaign() -> void:
 		#return
 	#await wave_aimers_pair()
 	#
-	#await _wait(3.5)
-	#if not is_running:
-		#return
-	#wave_single_pinata()
+	await _wait(3.5)
+	if not is_running:
+		return
+	wave_single_pinata()
 	
+	
+	
+	wave_scout_line()
+	await _wait(1.0)
+	wave_scout_line()
+	await _wait(1.0)
+	wave_scout_line()
+	await _wait(1.0)
+	wave_scout_line()
+	await _wait(1.0)
+	wave_scout_line()
+	await _wait(1.0)
+	wave_scout_line()
+	await _wait(1.0)
+	wave_scout_line()
+	await _wait(1.0)
+	wave_scout_line()
+	await _wait(1.0)
+	wave_scout_line()
 	await _wait(4.0)
 	if not is_running:
 		return
 	await wave_bosswave()
-	
 
 
 func stop_campaign() -> void:
